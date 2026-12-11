@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Наблюдение</title>
+  <script type="module" crossorigin src="./assets/index-CfTgJ9GF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B1zQfc1O.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <div id="hud" class="hide">
+    <div id="topleft"><div id="task"></div><div id="console"></div></div>
+    <div id="chat"></div>
+    <div id="voice"></div>
+    <div id="cross"></div>
+    <div id="usehint"></div>
+    <div id="flash"><span>ФОНАРЬ</span><i><b></b></i></div>
+    <div id="side" class="hide"><div class="t">ДОСЬЕ</div><div class="body"></div></div>
+    <div id="say" class="hide"><span>Сказать:</span><input maxlength="90" autocomplete="off" spellcheck="false" /></div>
+    <div id="score" class="hide"></div>
+    <div id="mousehint">клик — вернуть мышь</div>
+    <!-- the player's phone, raised with Q, is drawn in 3D (camphone.js); only how to use it is written here -->
+    <div id="camhint"><span class="desk-only">ЛКМ — снимок · Q — убрать</span><span class="touch-only">«снять» — снимок</span></div>
+    <div id="camflash"></div>
+    <div id="zoomvig"></div>
+    <div id="talking">🎙 говоришь</div>
+    <div id="binoc"></div>
+  </div>
+
+  <!-- the security desk's cameras, full screen (game.js enterCctv) -->
+  <div id="cctv" class="hide">
+    <div class="scan"></div>
+    <div class="tl"><b class="rec">● REC</b> <span class="lbl"></span></div>
+    <div class="tr"><span class="time"></span> · <span class="n"></span></div>
+    <div class="bl"><span class="lamp">ПОДСВЕТКА ВЫКЛ</span></div>
+    <div class="help desk-only">← → / ЛКМ — камера · мышь — повернуть · F — подсветка · E — встать</div>
+    <div class="btns touch-only"><button data-c="ArrowLeft">◀</button><button data-c="KeyF">свет</button><button data-c="ArrowRight">▶</button><button data-c="KeyE">встать</button></div>
+  </div>
+
+  <!-- phones and tablets: a stick under the left thumb (all the way out = run), drag on the right to look -->
+  <div id="touch" class="hide">
+    <div class="stick hide"><i></i></div>
+    <button class="tb t-pause" data-k="pause" aria-label="пауза">❚❚</button>
+    <button class="tb t-say" data-k="say">чат</button>
+    <button class="tb t-score" data-k="score">игроки</button>
+    <div class="t-pad">
+      <button class="tb t-use" data-k="use"><span>действие</span></button>
+      <button class="tb t-jump" data-k="jump">прыжок</button>
+      <button class="tb t-crouch" data-k="crouch">присесть</button>
+      <button class="tb t-flash" data-k="flash">фонарь</button>
+      <button class="tb t-phone" data-k="phone">телефон</button>
+      <button class="tb t-zoom" data-k="zoom">зум</button>
+      <button class="tb t-ball" data-k="ball">снежок</button>
+    </div>
+    <div class="t-phoneui">
+      <button class="tb" data-k="pprev">◀</button>
+      <button class="tb" data-k="pnext">▶</button>
+      <button class="tb" data-k="phome">домой</button>
+    </div>
+  </div>
+  <div id="rotate"><div>поверни телефон боком</div></div>
+
+  <!-- a thing in hand (inspect.js): its words over the dimmed sheet, and what can be done with it -->
+  <div id="read"><div class="t"></div><div class="b"></div></div>
+  <div id="handbar" class="hide"><span class="desk-only"></span><button class="touch-only" data-a="read">читать</button><button class="touch-only" data-a="flip">перевернуть</button><button class="touch-only" data-a="put">положить</button></div>
+
+  <div id="black"></div>
+  <!-- the count with your face to the wall, and «замри» (story.js) -->
+  <div id="count"><b></b><span></span></div>
+
+  <div id="loading" class="screen">
+    <div class="panel">
+      <div class="title">Загрузка</div>
+      <div class="map">gm_nablyudenie</div>
+      <div class="bar"><i></i></div>
+      <div class="status">Подключение к серверу…</div>
+    </div>
+  </div>
+
+  <!-- the menu: who the player is for the others (skin.js) -->
+  <div id="who" class="hide">
+    <div class="title">Кто ты на сервере</div>
+    <label>Ник<input type="text" autocomplete="off" spellcheck="false" /></label>
+    <div class="tabs"></div>
+    <div class="rows"></div>
+    <small>крути мышкой · колесо — ближе</small>
+    <div class="buttons"><button class="done">Готово</button><button class="rnd">Случайно</button></div>
+  </div>
+
+  <div id="keypad" class="screen hide">
+    <div class="panel term">
+      <div class="title">ТЕРМИНАЛ ОХРАНЫ</div>
+      <div class="code">_ _ _ _</div>
+      <div class="msg">Введите код доступа: цифры на клавиатуре, Enter — ввод, E — отойти</div>
+      <div class="pad">
+        <button data-c="Digit1">1</button><button data-c="Digit2">2</button><button data-c="Digit3">3</button>
+        <button data-c="Digit4">4</button><button data-c="Digit5">5</button><button data-c="Digit6">6</button>
+        <button data-c="Digit7">7</button><button data-c="Digit8">8</button><button data-c="Digit9">9</button>
+        <button data-c="Backspace">⌫</button><button data-c="Digit0">0</button><button data-c="Enter">ввод</button>
+        <button data-c="Escape" class="wide">отойти</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dialog" class="screen hide">
+    <div class="panel">
+      <div class="title">Соединение разорвано</div>
+      <div class="msg"></div>
+      <button>OK</button>
+    </div>
+  </div>
+
+  <div id="end" class="screen hide">
+    <div class="sheet">
+      <div class="title"></div>
+      <div class="rows"></div>
+      <div class="foot"></div>
+      <div class="buttons"><button id="btn-again">Ещё раз</button><button id="btn-stay">Остаться на карте</button></div>
+    </div>
+  </div>
+
+</body>
+</html>
